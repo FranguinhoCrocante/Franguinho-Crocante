@@ -1,0 +1,29 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #FFD700 0%, #FF8C00 50%, #ED1C24 100%);
+    background-attachment: fixed;
+}
+.yooga-gradient {
+    background: linear-gradient(135deg, #ED1C24 0%, #FF8C00 100%);
+}
+.btn-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-hover:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+.glass-effect {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+.chicken-bg {
+    background-image: url('https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+.card-container:hover .chicken-bg {
+    transform: scale(1.05);
+}

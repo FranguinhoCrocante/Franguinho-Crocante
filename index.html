@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Franguinho Crocante - O melhor frango da região!</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpg" href="logo.jpg">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4" x-data="storeStatus" x-cloak>
+    
+    <div class="max-w-md w-full bg-white rounded-[40px] shadow-2xl overflow-hidden relative border border-white card-container animate__animated animate__fadeInUp">
+        <!-- Header/Hero Image -->
+        <div class="h-64 chicken-bg relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+            <div class="absolute bottom-6 left-8 right-8">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-white p-2 rounded-2xl shadow-xl border-2 border-orange-500 w-24 h-24 flex items-center justify-center overflow-hidden animate__animated animate__bounceIn animate__delay-1s">
+                        <img src="logo.jpg" alt="Logo Franguinho Crocante" class="w-full h-full object-contain">
+                    </div>
+                    <div class="flex flex-col items-end gap-2">
+                        <span :class="isOpen ? 'bg-green-500 text-white shadow-lg shadow-green-200' : 'bg-red-500 text-white shadow-lg shadow-red-200'" 
+                              class="backdrop-blur-md text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest border border-white/20 animate__animated animate__pulse animate__infinite"
+                              x-text="isOpen ? 'Aberto Agora' : 'Fechado'">
+                        </span>
+                    </div>
+                </div>
+                <h1 class="text-4xl font-extrabold text-white leading-tight drop-shadow-2xl animate__animated animate__fadeInLeft animate__delay-1s">Franguinho <span class="text-yellow-400">Crocante</span></h1>
+                <p class="text-gray-200 text-sm font-semibold mt-1 drop-shadow-md animate__animated animate__fadeInLeft animate__delay-1s">Sabor que estala, crocância que vicia! 🔥</p>
+            </div>
+        </div>
+
+        <!-- Content/Buttons -->
+        <div class="p-8 space-y-5">
+            
+            <!-- 1. Cardápio -->
+            <a href="https://delivery.yooga.app/franguinho-crocante" class="flex items-center justify-between bg-gray-50 p-6 rounded-[28px] border border-gray-100 btn-hover group animate__animated animate__fadeInUp animate__delay-1s">
+                <div class="flex items-center gap-5">
+                    <div class="w-14 h-14 bg-gradient-to-br from-yellow-100 to-orange-100 rounded-2xl flex items-center justify-center group-hover:from-orange-500 group-hover:to-red-500 transition-all duration-500">
+                        <i data-lucide="book-open" class="text-orange-600 w-7 h-7 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-gray-800 text-base">Ver Cardápio</h3>
+                        <p class="text-[11px] text-gray-400 font-bold uppercase tracking-wider">Explorar delícias</p>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-white border border-gray-100 flex items-center justify-center group-hover:bg-orange-500 group-hover:border-orange-500 transition-all">
+                    <i data-lucide="chevron-right" class="text-gray-300 w-5 h-5 group-hover:text-white"></i>
+                </div>
+            </a>
+
+            <!-- 2. WhatsApp -->
+            <a href="https://wa.me/5527999669978?text=Boa%20noite,%20Gostaria%20de%20fazer%20um%20pedido" target="_blank" class="flex items-center justify-between bg-gray-50 p-6 rounded-[28px] border border-gray-100 btn-hover group animate__animated animate__fadeInUp animate__delay-1s" style="animation-delay: 1.2s;">
+                <div class="flex items-center gap-5">
+                    <div class="w-14 h-14 bg-gradient-to-br from-emerald-100 to-green-100 rounded-2xl flex items-center justify-center group-hover:from-emerald-500 group-hover:to-green-600 transition-all duration-500">
+                        <i data-lucide="message-circle" class="text-emerald-600 w-7 h-7 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-gray-800 text-base">Fazer Pedido</h3>
+                        <p class="text-[11px] text-gray-400 font-bold uppercase tracking-wider">Atendimento Direto</p>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-white border border-gray-100 flex items-center justify-center group-hover:bg-emerald-500 group-hover:border-emerald-500 transition-all">
+                    <i data-lucide="chevron-right" class="text-gray-300 w-5 h-5 group-hover:text-white"></i>
+                </div>
+            </a>
+
+            <!-- 3. Localização -->
+            <a href="https://maps.app.goo.gl/u72onApw23Tj6CrM6" target="_blank" class="flex items-center justify-between bg-gray-50 p-6 rounded-[28px] border border-gray-100 btn-hover group animate__animated animate__fadeInUp animate__delay-1s" style="animation-delay: 1.4s;">
+                <div class="flex items-center gap-5">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-2xl flex items-center justify-center group-hover:from-blue-500 group-hover:to-indigo-600 transition-all duration-500">
+                        <i data-lucide="map-pin" class="text-blue-600 w-7 h-7 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-gray-800 text-base">Onde Estamos</h3>
+                        <p class="text-[11px] text-gray-400 font-bold uppercase tracking-wider">Localização GPS</p>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-white border border-gray-100 flex items-center justify-center group-hover:bg-blue-500 group-hover:border-blue-500 transition-all">
+                    <i data-lucide="chevron-right" class="text-gray-300 w-5 h-5 group-hover:text-white"></i>
+                </div>
+            </a>
+
+            <!-- Horários Section -->
+            <div class="bg-orange-50/50 p-6 rounded-[32px] border border-orange-100/50 animate__animated animate__fadeIn animate__delay-2s">
+                <h4 class="text-[10px] font-black text-orange-600 uppercase tracking-[0.2em] mb-4 text-center">Horário de Funcionamento</h4>
+                <div class="grid grid-cols-1 gap-2">
+                    <div class="flex justify-between items-center text-[11px] font-bold text-gray-600 bg-white/50 px-4 py-2 rounded-xl">
+                        <span>Segunda-feira</span>
+                        <span class="text-orange-500">18:30 - 23:10</span>
+                    </div>
+                    <div class="flex justify-between items-center text-[11px] font-bold text-gray-400 bg-gray-100/50 px-4 py-2 rounded-xl">
+                        <span>Terça-feira</span>
+                        <span class="text-red-400 font-black">FECHADO</span>
+                    </div>
+                    <div class="flex justify-between items-center text-[11px] font-bold text-gray-600 bg-white/50 px-4 py-2 rounded-xl">
+                        <span>Quarta-feira</span>
+                        <span class="text-orange-500">18:30 - 23:10</span>
+                    </div>
+                    <div class="flex justify-between items-center text-[11px] font-bold text-gray-600 bg-white/50 px-4 py-2 rounded-xl">
+                        <span>Quinta-feira</span>
+                        <span class="text-orange-500">18:30 - 23:10</span>
+                    </div>
+                    <div class="flex justify-between items-center text-[11px] font-bold text-gray-600 bg-white/50 px-4 py-2 rounded-xl">
+                        <span>Sexta-feira</span>
+                        <span class="text-orange-500">18:30 - 23:10</span>
+                    </div>
+                    <div class="flex justify-between items-center text-[11px] font-bold text-gray-600 bg-white/50 px-4 py-2 rounded-xl">
+                        <span>Sábado</span>
+                        <span class="text-orange-500">18:30 - 23:10</span>
+                    </div>
+                    <div class="flex justify-between items-center text-[11px] font-bold text-gray-600 bg-white/50 px-4 py-2 rounded-xl">
+                        <span>Domingo</span>
+                        <span class="text-orange-500">18:30 - 23:10</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Info -->
+            <div class="pt-4 flex flex-col items-center gap-4 animate__animated animate__fadeIn animate__delay-2s">
+                <img src="logo.jpg" alt="Logo Footer" class="w-14 h-14 rounded-2xl shadow-xl border-2 border-orange-100">
+                <div class="flex gap-6">
+                    <a href="#" class="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all duration-300 shadow-sm"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-600 transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                </div>
+                <div class="flex flex-col items-center">
+                    <p class="text-[10px] text-gray-400 font-black uppercase tracking-[0.3em]">© 2026 Franguinho Crocante</p>
+                    <div class="w-12 h-1 bg-gradient-to-r from-yellow-400 to-red-500 rounded-full mt-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>
